@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة سمسم - رأس السنة 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Aref Ruqaa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDark: '#2b0710',
+                        emeraldCard: '#3b0a17',
+                        emeraldLight: '#4e0d1e',
+                        gold: '#eab308',
+                        goldLight: '#fde047',
+                        ruby: '#fb7185',
+                        rubyDark: '#26050d',
+                        cream: '#fdf2f8',
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        cursive: ['Aref Ruqaa', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background:
+                radial-gradient(circle at 15% 15%, rgba(190, 18, 60, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(136, 19, 55, 0.45) 0%, transparent 50%),
+                linear-gradient(160deg, #1f040b 0%, #3d0814 50%, #24050c 100%);
+            color: #fdf2f8;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Tajawal', sans-serif;
+            background-attachment: fixed;
+        }
+
+        /* Delicate Gold & Rose Fairy Lights */
+        .lights-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 4px;
+            z-index: 40;
+            pointer-events: none;
+            overflow: hidden;
+            height: 28px;
+            border-top: 1px solid rgba(234, 179, 8, 0.3);
+        }
+
+        .bulb {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            margin-top: -1px;
+            position: relative;
+            animation: twinkle 2.4s infinite alternate ease-in-out;
+        }
+
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 2.5px;
+            width: 4px;
+            height: 3px;
+            background: #71717a;
+            border-radius: 2px;
+        }
+
+        .bulb.red { background: #fb7185; box-shadow: 0 0 12px rgba(251, 113, 133, 0.9); animation-delay: 0s; }
+        .bulb.gold { background: #fde047; box-shadow: 0 0 12px rgba(253, 224, 71, 0.9); animation-delay: 0.5s; }
+        .bulb.white { background: #fff1f2; box-shadow: 0 0 12px rgba(255, 241, 242, 0.9); animation-delay: 1s; }
+        .bulb.rose { background: #f43f5e; box-shadow: 0 0 12px rgba(244, 63, 94, 0.9); animation-delay: 1.5s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+
+        /* Falling Snow Canvas */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Glowing Padlock */
+        .glow-gold {
+            filter: drop-shadow(0 8px 18px rgba(234, 179, 8, 0.4));
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Romantic Burgundy & Gold Glassmorphism Card */
+        .card-border-gold {
+            background: rgba(59, 10, 23, 0.78);
+            border: 1px solid rgba(234, 179, 8, 0.32);
+            box-shadow:
+                0 18px 45px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .timer-box {
+            border: 1px solid rgba(234, 179, 8, 0.28);
+            background: linear-gradient(180deg, rgba(78, 13, 30, 0.85) 0%, rgba(43, 7, 16, 0.92) 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Shimmer Headline Effect */
+        .shimmer-gold {
+            background: linear-gradient(90deg, #fde047 0%, #fff1f2 50%, #eab308 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmerText 4s linear infinite;
+        }
+
+        @keyframes shimmerText {
+            to { background-position: 200% center; }
+        }
+
+        /* Pulsing Heart */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.18); }
+            45% { transform: scale(0.96); }
+            65% { transform: scale(1.12); }
+        }
+        .heart-pulse {
+            animation: heartbeat 1.8s infinite;
+        }
+
+        /* Smooth transitions */
+        .screen-transition {
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeUpIn {
+            0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .entrance-card {
+            animation: fadeUpIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Polaroid Frame */
+        .polaroid {
+            background: #fdf2f8;
+            color: #2b0710;
+            padding: 10px 10px 26px 10px;
+            border-radius: 10px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.03) rotate(0deg) !important;
+        }
+
+        /* Modal Animation */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 pt-12 pb-10">
+
+    <!-- Fairy Lights String -->
+    <div class="lights-container" id="fairy-lights"></div>
+
+    <!-- Snowfall Canvas -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Main App Container -->
+    <main class="relative z-10 w-full max-w-md mx-auto">
+
+        <!-- ==================== SCREEN 1: LOCKED COUNTDOWN ==================== -->
+        <section id="locked-screen" class="screen-transition flex flex-col items-center justify-center min-h-[82vh]">
+            <div class="entrance-card w-full bg-emeraldCard/85 backdrop-blur-md rounded-[36px] card-border-gold p-7 sm:p-9 relative overflow-hidden">
+                <!-- Subtle Romantic Top Glow -->
+                <div class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-40 rounded-full bg-gold/20 blur-3xl"></div>
+                
+                <!-- Top Decorative Corners -->
+                <div class="flex justify-between items-center mb-2">
+                    <!-- Gold Snowflake -->
+                    <svg class="w-8 h-8 text-gold opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="2" x2="12" y2="22"></line>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                        <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+                    </svg>
+                    <!-- Gold Star -->
+                    <svg class="w-8 h-8 text-gold opacity-90 fill-gold" viewBox="0 0 24 24">
+                        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                    </svg>
+                </div>
+
+                <!-- Glowing Gold Padlock -->
+                <div class="flex justify-center mb-5 mt-1">
+                    <svg class="w-16 h-16 glow-gold" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 28V20C20 13.3726 25.3726 8 32 8C38.6274 8 44 13.3726 44 20V28" stroke="#e4e4e7" stroke-width="6" stroke-linecap="round"/>
+                        <rect x="14" y="26" width="36" height="30" rx="6" fill="url(#goldGrad)" stroke="#ca8a04" stroke-width="2"/>
+                        <circle cx="32" cy="40" r="3.5" fill="#2b0710"/>
+                        <path d="M32 42V48" stroke="#2b0710" stroke-width="2.5" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="goldGrad" x1="14" y1="26" x2="50" y2="56" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#fef08a"/>
+                                <stop offset="0.5" stop-color="#eab308"/>
+                                <stop offset="1" stop-color="#a16207"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <!-- Heading -->
+                <h1 class="font-cursive text-3xl sm:text-4xl shimmer-gold text-center leading-snug mb-3">
+                    مفاجأة سمسم الحلوة بعد شوية تفتح... ✨
+                </h1>
+
+                <!-- Subheading -->
+                <p class="text-cream/90 text-center text-base sm:text-lg font-medium mb-8">
+                    انتظريني لحد رأس السنة يا أحلى صدفة بحياتي ❤️
+                </p>
+
+                <!-- Countdown Timer (4 vertical boxes) -->
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-3 mb-8" dir="rtl">
+                    <!-- Seconds (Rightmost in RTL? Using flex/grid order: الأيام, ساعات, دقائق, ثواني) -->
+                    <div class="timer-box rounded-2xl py-4 px-1 flex flex-col items-center justify-center">
+                        <span id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-gold tabular-nums">00</span>
+                        <span class="text-xs sm:text-sm text-cream/80 mt-1">أيام</span>
+                    </div>
+                    <div class="timer-box rounded-2xl py-4 px-1 flex flex-col items-center justify-center">
+                        <span id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-cream tabular-nums">00</span>
+                        <span class="text-xs sm:text-sm text-cream/80 mt-1">ساعات</span>
+                    </div>
+                    <div class="timer-box rounded-2xl py-4 px-1 flex flex-col items-center justify-center">
+                        <span id="cd-minutes" class="text-2xl sm:text-3xl font-extrabold text-cream tabular-nums">00</span>
+                        <span class="text-xs sm:text-sm text-cream/80 mt-1">دقائق</span>
+                    </div>
+                    <div class="timer-box rounded-2xl py-4 px-1 flex flex-col items-center justify-center">
+                        <span id="cd-seconds" class="text-2xl sm:text-3xl font-extrabold text-ruby tabular-nums">00</span>
+                        <span class="text-xs sm:text-sm text-cream/80 mt-1">ثواني</span>
+                    </div>
+                </div>
+
+                <!-- Badge -->
+                <div class="bg-rubyDark/80 border border-gold/25 rounded-full py-3 px-4 flex items-center justify-center gap-2.5 text-goldLight text-sm font-medium shadow-inner">
+                    <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span class="text-center">تُفتح تلقائياً ليلة رأس السنة 2027</span>
+                </div>
+            </div>
+
+            <!-- Subtle Preview Toggle Link for Muntadhar -->
+            <button id="unlock-preview-btn" class="mt-6 text-cream/55 hover:text-gold text-xs sm:text-sm underline underline-offset-4 transition-colors cursor-pointer">
+                معاينة تجريبية (لحُر / منتظر) - تجاوز المؤقت
+            </button>
+        </section>
+
+        <!-- ==================== SCREEN 2: UNLOCKED SURPRISE ==================== -->
+        <section id="unlocked-screen" class="hidden screen-transition flex-col gap-5 pb-12">
+            
+            <!-- Top Bar: Back to Lock -->
+            <div class="flex justify-between items-center px-1">
+                <span class="text-gold/90 text-sm font-medium">من حُر إلى سمسم ❤️</span>
+                <button id="lock-back-btn" class="flex items-center gap-1.5 text-xs bg-emeraldCard/90 hover:bg-emeraldLight border border-gold/40 text-goldLight px-3.5 py-2 rounded-full transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    الرجوع للقفل
+                </button>
+            </div>
+
+            <!-- Hero Greeting Card -->
+            <div class="entrance-card bg-emeraldCard/90 backdrop-blur-md rounded-[32px] card-border-gold p-7 text-center relative overflow-hidden">
+                <div class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-32 rounded-full bg-gold/20 blur-3xl"></div>
+                <div class="text-4xl mb-2">🎄✨</div>
+                <h1 class="font-cursive text-3xl sm:text-4xl shimmer-gold leading-snug mb-4">
+                    كل عام وإنتِ بألف خير يا سمسمتي ❤️
+                </h1>
+                <p class="text-cream/90 text-sm sm:text-base leading-relaxed mb-4">
+                    بمناسبة الكرسمس ودخول سنة 2027، حبيت أگولج إن إنتِ أحلى شي صار بحياتي، وأجمل صدفة جمعتني بيج. ربي يديمج إلي، ويحفظلنا ضحكتنا، ونقضي كل السنين الجاية سوية.
+                </p>
+                <div class="inline-block border-t border-gold/30 pt-3 px-6">
+                    <span class="font-cursive text-xl text-goldLight">— حُر (منتظر)</span>
+                </div>
+            </div>
+
+            <!-- Relationship Duration Counter -->
+            <div class="bg-emeraldCard/90 backdrop-blur-md rounded-[28px] card-border-gold p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-bold text-gold text-lg flex items-center gap-2">
+                        <span>⏳</span> مدة حبنا لحد الآن
+                    </h2>
+                    <button id="toggle-date-btn" class="text-[11px] bg-emeraldDark border border-gold/30 text-goldLight px-2.5 py-1 rounded-full hover:border-gold transition cursor-pointer">
+                        تعديل تاريخ البداية
+                    </button>
+                </div>
+
+                <!-- Hidden Editable Date Picker -->
+                <div id="date-editor" class="hidden mb-4 p-3 rounded-2xl bg-emeraldDark/80 border border-gold/25">
+                    <label for="start-date-input" class="block text-xs text-cream/80 mb-1.5">اختار تاريخ بداية علاقتكم:</label>
+                    <input type="date" id="start-date-input" class="w-full bg-emeraldCard border border-gold/40 rounded-xl px-3 py-2 text-sm text-cream focus:outline-none focus:border-gold">
+                </div>
+
+                <!-- Live Duration Grid -->
+                <div class="grid grid-cols-4 gap-2 text-center mb-2.5">
+                    <div class="timer-box rounded-2xl py-2.5 px-1">
+                        <div id="dur-years" class="text-xl font-extrabold text-gold tabular-nums transition-transform duration-300">0</div>
+                        <div class="text-[11px] text-cream/75">سنة</div>
+                    </div>
+                    <div class="timer-box rounded-2xl py-2.5 px-1">
+                        <div id="dur-months" class="text-xl font-extrabold text-goldLight tabular-nums transition-transform duration-300">0</div>
+                        <div class="text-[11px] text-cream/75">شهر</div>
+                    </div>
+                    <div class="timer-box rounded-2xl py-2.5 px-1">
+                        <div id="dur-weeks" class="text-xl font-extrabold text-goldLight tabular-nums transition-transform duration-300">0</div>
+                        <div class="text-[11px] text-cream/75">أسبوع</div>
+                    </div>
+                    <div class="timer-box rounded-2xl py-2.5 px-1">
+                        <div id="dur-days" class="text-xl font-extrabold text-cream tabular-nums transition-transform duration-300">0</div>
+                        <div class="text-[11px] text-cream/75">يوم</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center mb-4">
+                    <div class="timer-box rounded-2xl py-2.5 px-1">
+                        <div id="dur-hours" class="text-lg font-bold text-cream tabular-nums transition-transform duration-300">00</div>
+                        <div class="text-[10px] text-cream/70">ساعة</div>
+                    </div>
+                    <div class="timer-box rounded-2xl py-2.5 px-1">
+                        <div id="dur-minutes" class="text-lg font-bold text-cream tabular-nums transition-transform duration-300">00</div>
+                        <div class="text-[10px] text-cream/70">دقيقة</div>
+                    </div>
+                    <div class="timer-box rounded-2xl py-2.5 px-1">
+                        <div id="dur-seconds" class="text-lg font-bold text-ruby tabular-nums transition-transform duration-300">00</div>
+                        <div class="text-[10px] text-cream/70">ثانية</div>
+                    </div>
+                </div>
+
+                <!-- Total Elapsed Duration Summary -->
+                <div class="rounded-2xl bg-emeraldDark/75 border border-gold/25 p-3.5 text-center">
+                    <h3 class="text-xs font-bold text-goldLight mb-2.5">إجمالي المدة الكلية منذ <span id="start-date-label">30 / 07 / 2026 — الساعة 12:00 صباحاً (توقيت العراق)</span></h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                        <div class="bg-emeraldCard/80 border border-gold/20 rounded-xl py-2 px-1">
+                            <div id="tot-days" class="font-extrabold text-gold tabular-nums">0</div>
+                            <div class="text-[10px] text-cream/70">إجمالي الأيام</div>
+                        </div>
+                        <div class="bg-emeraldCard/80 border border-gold/20 rounded-xl py-2 px-1">
+                            <div id="tot-weeks" class="font-extrabold text-goldLight tabular-nums">0</div>
+                            <div class="text-[10px] text-cream/70">إجمالي الأسابيع</div>
+                        </div>
+                        <div class="bg-emeraldCard/80 border border-gold/20 rounded-xl py-2 px-1">
+                            <div id="tot-hours" class="font-extrabold text-cream tabular-nums">0</div>
+                            <div class="text-[10px] text-cream/70">إجمالي الساعات</div>
+                        </div>
+                        <div class="bg-emeraldCard/80 border border-gold/20 rounded-xl py-2 px-1">
+                            <div id="tot-minutes" class="font-extrabold text-cream tabular-nums">0</div>
+                            <div class="text-[10px] text-cream/70">إجمالي الدقائق</div>
+                        </div>
+                        <div class="col-span-2 sm:col-span-2 bg-emeraldCard/80 border border-ruby/35 rounded-xl py-2 px-1">
+                            <div id="tot-seconds" class="font-extrabold text-ruby tabular-nums">0</div>
+                            <div class="text-[10px] text-cream/70">إجمالي الثواني ❤️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Distance Card (Babylon to Basra) -->
+            <div class="bg-emeraldCard/90 backdrop-blur-md rounded-[28px] card-border-gold p-6 text-center">
+                <h2 class="font-bold text-gold text-lg mb-5">المسافة بينا 📍</h2>
+                
+                <div class="flex items-center justify-between px-2 mb-4">
+                    <div class="flex flex-col items-center">
+                        <div class="w-11 h-11 rounded-full bg-emeraldDark border-2 border-gold flex items-center justify-center text-lg shadow-lg">
+                            🏠
+                        </div>
+                        <span class="text-sm font-bold text-cream mt-2">بابل</span>
+                        <span class="text-xs text-gold">(حُر)</span>
+                    </div>
+
+                    <!-- Dashed Gold Line & Pulsing Heart -->
+                    <div class="flex-1 mx-3 relative flex flex-col items-center">
+                        <span class="text-xs font-bold text-goldLight mb-1">456 كم</span>
+                        <div class="w-full border-t-2 border-dashed border-gold/70 relative flex items-center justify-center">
+                            <span class="heart-pulse text-2xl bg-emeraldCard px-2 -mt-4">❤️</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center">
+                        <div class="w-11 h-11 rounded-full bg-emeraldDark border-2 border-gold flex items-center justify-center text-lg shadow-lg">
+                            🌴
+                        </div>
+                        <span class="text-sm font-bold text-cream mt-2">البصرة</span>
+                        <span class="text-xs text-gold">(سمسم)</span>
+                    </div>
+                </div>
+
+                <p class="text-sm text-cream/90 bg-emeraldDark/60 rounded-2xl py-2.5 px-4 border border-gold/20 inline-block mt-1">
+                    المسافة بالگلب صفر، وبالخريطة 456 كيلو بس ❤️
+                </p>
+
+                <!-- Iraqi Poetry Card about 456 km -->
+                <div class="mt-5 p-5 rounded-2xl bg-rose-950/60 border border-gold/35 backdrop-blur-sm shadow-inner text-center relative overflow-hidden">
+                    <!-- Subtle Sparkle Divider -->
+                    <div class="flex items-center justify-center gap-3 mb-3.5">
+                        <span class="h-px w-10 bg-gradient-to-l from-gold/70 to-transparent"></span>
+                        <span class="text-gold text-sm tracking-widest">✨ ❤️ ✨</span>
+                        <span class="h-px w-10 bg-gradient-to-r from-gold/70 to-transparent"></span>
+                    </div>
+
+                    <p class="font-cursive text-xl sm:text-2xl text-goldLight leading-loose whitespace-pre-line">
+بيني وبينچ أربعمية وستة وخمسين
+بس بالگلب انتي أقرب من نفس عيني
+بابل تشتاگ للبصرة بكل حين
+وشوفتچ يا سمسم تنسيني سنيني
+لو زادت المسافة ألف ومية وملايين
+إنتي بروحي ساكنة وما تفارقيني
+                    </p>
+                </div>
+
+                <!-- Small Video Section right below Distance -->
+                <div class="mt-6 pt-5 border-t border-gold/25">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-goldLight text-sm sm:text-base flex items-center gap-2">
+                            <span>🎬</span> فيديو صغير من صنع منتظر (حُر)
+                        </h3>
+                        <button type="button" onclick="document.getElementById('upload-love-video').click()" class="text-[11px] bg-emeraldDark border border-gold/40 text-goldLight px-3 py-1 rounded-full hover:border-gold transition cursor-pointer">
+                            اختيار / تغيير الفيديو
+                        </button>
+                    </div>
+                    <input type="file" id="upload-love-video" accept="video/*" class="hidden">
+                    
+                    <div id="video-placeholder" onclick="document.getElementById('upload-love-video').click()" class="hidden w-full py-10 px-4 rounded-2xl bg-emeraldDark/70 border-2 border-dashed border-gold/40 flex flex-col items-center justify-center text-center cursor-pointer hover:border-gold/80 transition">
+                        <span class="text-4xl mb-2">🎥</span>
+                        <span class="text-sm font-bold text-goldLight">دوس هنا لإضافة الفيديو الصغير</span>
+                        <span class="text-xs text-cream/60 mt-1">يدعم ملفات الفيديو من الموبايل والكمبيوتر</span>
+                    </div>
+
+                    <div id="video-player-wrapper" class="w-full rounded-2xl overflow-hidden border-2 border-gold/60 bg-black shadow-xl">
+                        <video id="love-video-player" src="video.mp4" controls playsinline class="w-full max-h-[380px] object-contain" onerror="document.getElementById('video-player-wrapper').classList.add('hidden'); document.getElementById('video-placeholder').classList.remove('hidden');"></video>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sweet Memories Section -->
+            <div class="space-y-4">
+                <h2 class="font-cursive text-3xl text-gold text-center mt-2">ذكرياتنا الحلوة ✨</h2>
+
+                <!-- Memory 1 -->
+                <div class="bg-emeraldCard/90 backdrop-blur-md rounded-3xl card-border-gold p-5">
+                    <div class="flex gap-3 items-start mb-3">
+                        <div class="text-xl bg-emeraldDark p-2.5 rounded-2xl border border-gold/30 shrink-0">🌟</div>
+                        <div>
+                            <h3 class="font-bold text-goldLight text-base mb-1">أول يوم تعارفنا</h3>
+                            <p class="text-sm text-cream/85 leading-relaxed">
+                                أحلى صدفة صارت بحياتي كلها. من أول لحظة حسيت إنتِ غير عن الكل، وإن حياتي راح تصير أحلى بوجودج.
+                            </p>
+                        </div>
+                    </div>
+                    <input type="file" id="upload-mem-1" accept="image/*" class="hidden">
+                    <div id="preview-mem-1" onclick="document.getElementById('upload-mem-1').click()" class="w-full h-44 rounded-2xl bg-emeraldDark/60 flex flex-col items-center justify-center text-center cursor-pointer hover:border-gold transition overflow-hidden">
+                        <img src="1.jpg" alt="أول يوم تعارفنا" class="w-full h-full object-cover rounded-2xl" onerror="this.style.display='none'; this.parentElement.classList.add('border-2','border-dashed','border-gold/35'); this.parentElement.innerHTML='<span class=\'text-2xl mb-1\'>📷</span><span class=\'text-xs font-medium text-goldLight/90\'>دوس لإضافة صورة 1.jpg</span>';">
+                    </div>
+                </div>
+
+                <!-- Memory 2: First Photo From Hur -->
+                <div class="bg-emeraldCard/90 backdrop-blur-md rounded-3xl card-border-gold p-5">
+                    <div class="flex gap-3 items-start mb-3">
+                        <div class="text-xl bg-emeraldDark p-2.5 rounded-2xl border border-gold/30 shrink-0">📸</div>
+                        <div>
+                            <h3 class="font-bold text-goldLight text-base mb-1">أول صورة دزيتها إلك</h3>
+                            <p class="text-sm text-cream/85 leading-relaxed">
+                                لحظة ما تروح من البال، أول صورة من حُر إلج وبداية أجمل ذكرياتنا سوا.
+                            </p>
+                        </div>
+                    </div>
+                    <input type="file" id="upload-mem-2" accept="image/*" class="hidden">
+                    <div id="preview-mem-2" onclick="document.getElementById('upload-mem-2').click()" class="w-full h-44 rounded-2xl bg-emeraldDark/60 flex flex-col items-center justify-center text-center cursor-pointer hover:border-gold transition overflow-hidden">
+                        <img src="2.jpg" alt="أول صورة دزيتها إلك" class="w-full h-full object-cover rounded-2xl" onerror="this.style.display='none'; this.parentElement.classList.add('border-2','border-dashed','border-gold/35'); this.parentElement.innerHTML='<span class=\'text-2xl mb-1\'>📷</span><span class=\'text-xs font-medium text-goldLight/90\'>دوس لإضافة صورة 2.jpg</span>';">
+                    </div>
+                </div>
+
+                <!-- Memory 3: First Photo From Samsem -->
+                <div class="bg-emeraldCard/90 backdrop-blur-md rounded-3xl card-border-gold p-5">
+                    <div class="flex gap-3 items-start mb-3">
+                        <div class="text-xl bg-emeraldDark p-2.5 rounded-2xl border border-gold/30 shrink-0">🖼️</div>
+                        <div>
+                            <h3 class="font-bold text-goldLight text-base mb-1">أول صورة دزيتيها إلي</h3>
+                            <p class="text-sm text-cream/85 leading-relaxed">
+                                أحلى صورة وصلتني، من سمسمتي الحلوة وتبقى أغلى ذكرى عندي.
+                            </p>
+                        </div>
+                    </div>
+                    <input type="file" id="upload-mem-3" accept="image/*" class="hidden">
+                    <div id="preview-mem-3" onclick="document.getElementById('upload-mem-3').click()" class="w-full h-44 rounded-2xl bg-emeraldDark/60 flex flex-col items-center justify-center text-center cursor-pointer hover:border-gold transition overflow-hidden">
+                        <img src="3.jpg" alt="أول صورة دزيتيها إلي" class="w-full h-full object-cover rounded-2xl" onerror="this.style.display='none'; this.parentElement.classList.add('border-2','border-dashed','border-gold/35'); this.parentElement.innerHTML='<span class=\'text-2xl mb-1\'>📷</span><span class=\'text-xs font-medium text-goldLight/90\'>دوس لإضافة صورة 3.jpg</span>';">
+                    </div>
+                </div>
+
+                <!-- Memory 4 -->
+                <div class="bg-emeraldCard/90 backdrop-blur-md rounded-3xl card-border-gold p-5">
+                    <div class="flex gap-3 items-start mb-3">
+                        <div class="text-xl bg-emeraldDark p-2.5 rounded-2xl border border-gold/30 shrink-0">🥹</div>
+                        <div>
+                            <h3 class="font-bold text-goldLight text-base mb-1">ذكرى فرحتنا من رجعت بعد غياب</h3>
+                            <p class="text-sm text-cream/85 leading-relaxed">
+                                من رجعنا بعد الغياب، حسيت الدنيا كلها رجعتلي. فرحتنا اثنينا ذاك اليوم ما تنوصف ولا تُنسى أبداً.
+                            </p>
+                        </div>
+                    </div>
+                    <input type="file" id="upload-mem-4" accept="image/*" class="hidden">
+                    <div id="preview-mem-4" onclick="document.getElementById('upload-mem-4').click()" class="w-full h-44 rounded-2xl bg-emeraldDark/60 flex flex-col items-center justify-center text-center cursor-pointer hover:border-gold transition overflow-hidden">
+                        <img src="4.jpg" alt="ذكرى فرحتنا من رجعت بعد غياب" class="w-full h-full object-cover rounded-2xl" onerror="this.style.display='none'; this.parentElement.classList.add('border-2','border-dashed','border-gold/35'); this.parentElement.innerHTML='<span class=\'text-2xl mb-1\'>📷</span><span class=\'text-xs font-medium text-goldLight/90\'>دوس لإضافة صورة 4.jpg</span>';">
+                    </div>
+                </div>
+
+                <!-- Memory 5 -->
+                <div class="bg-emeraldCard/90 backdrop-blur-md rounded-3xl card-border-gold p-5">
+                    <div class="flex gap-3 items-start mb-3">
+                        <div class="text-xl bg-emeraldDark p-2.5 rounded-2xl border border-gold/30 shrink-0">💝</div>
+                        <div>
+                            <h3 class="font-bold text-goldLight text-base mb-1">ذكرى عيد الحب المرتبطين والأيام الحلوة</h3>
+                            <p class="text-sm text-cream/85 leading-relaxed">
+                                وإحنا مرتبطين، كل يوم وياج هو عيد حب جديد. أيامنا الحلوة وذكرياتنا كلها تبقى محفورة بكلبي.
+                            </p>
+                        </div>
+                    </div>
+                    <input type="file" id="upload-mem-5" accept="image/*" class="hidden">
+                    <div id="preview-mem-5" onclick="document.getElementById('upload-mem-5').click()" class="w-full h-44 rounded-2xl bg-emeraldDark/60 flex flex-col items-center justify-center text-center cursor-pointer hover:border-gold transition overflow-hidden">
+                        <img src="5.jpg" alt="ذكرى عيد الحب والأيام الحلوة" class="w-full h-full object-cover rounded-2xl" onerror="this.style.display='none'; this.parentElement.classList.add('border-2','border-dashed','border-gold/35'); this.parentElement.innerHTML='<span class=\'text-2xl mb-1\'>📷</span><span class=\'text-xs font-medium text-goldLight/90\'>دوس لإضافة صورة 5.jpg</span>';">
+                    </div>
+                </div>
+
+                <!-- Memory 6 -->
+                <div class="bg-emeraldCard/90 backdrop-blur-md rounded-3xl card-border-gold p-5">
+                    <div class="flex gap-3 items-start mb-3">
+                        <div class="text-xl bg-emeraldDark p-2.5 rounded-2xl border border-gold/30 shrink-0">📞</div>
+                        <div>
+                            <h3 class="font-bold text-goldLight text-base mb-1">أحلى وقت: من نصعد اتصال وننام سويه</h3>
+                            <p class="text-sm text-cream/85 leading-relaxed">
+                                أحلى وقت النا من نصعد اتصال وننام سويه، سوالفنا وضحكنا اللي ما ينمل منها 📞🌙.
+                            </p>
+                        </div>
+                    </div>
+                    <input type="file" id="upload-mem-6" accept="image/*" class="hidden">
+                    <div id="preview-mem-6" onclick="document.getElementById('upload-mem-6').click()" class="w-full h-44 rounded-2xl bg-emeraldDark/60 flex flex-col items-center justify-center text-center cursor-pointer hover:border-gold transition overflow-hidden">
+                        <img src="6.jpg" alt="أحلى وقت النا" class="w-full h-full object-cover rounded-2xl" onerror="this.style.display='none'; this.parentElement.classList.add('border-2','border-dashed','border-gold/35'); this.parentElement.innerHTML='<span class=\'text-2xl mb-1\'>📷</span><span class=\'text-xs font-medium text-goldLight/90\'>دوس لإضافة صورة 6.jpg</span>';">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Dedicated Songs Section -->
+            <div class="bg-emeraldCard/90 backdrop-blur-md rounded-[28px] card-border-gold p-5 mt-2">
+                <h2 class="font-cursive text-3xl text-gold text-center mb-1">5 أغاني إهداء من حُر لسمسم 🎶</h2>
+                <p class="text-xs text-cream/75 text-center mb-4">اكتب اسم الأغنية وضيف رابطها أو ارفع ملف صوتي MP3 من جهازك (تنحفظ الأسماء والروابط تلقائياً)</p>
+                <div id="songs-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Closing Wish Button -->
+            <div class="pt-4 text-center">
+                <button id="final-wish-btn" class="w-full py-4 px-6 rounded-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-rose-950 font-extrabold text-base sm:text-lg shadow-[0_8px_25px_rgba(234,179,8,0.4)] hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer">
+                    افتحي رسالتي الأخيرة ✨
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Hidden Love Note Modal -->
+    <div id="wish-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="modal-pop w-full max-w-sm bg-emeraldCard rounded-[32px] card-border-gold p-7 text-center relative">
+            <div class="text-5xl mb-3 heart-pulse">❤️</div>
+            <h3 class="font-cursive text-3xl text-gold mb-4 leading-snug">
+                رسالة من گلب حُر
+            </h3>
+            <p class="text-cream text-lg font-medium leading-relaxed mb-6">
+                أحبج هواي يا سبأ، والله يخلينا لبعض بكل سنة جاية ❤️ - حُر
+            </p>
+            <button id="close-modal-btn" class="bg-rose-950 border border-gold/40 text-goldLight px-8 py-2.5 rounded-full text-sm font-bold hover:bg-rose-900 transition cursor-pointer">
+                إغلاق ✨
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Generate Fairy Lights
+        const lightsContainer = document.getElementById('fairy-lights');
+        const colors = ['red', 'gold', 'white', 'rose'];
+        for (let i = 0; i < 18; i++) {
+            const bulb = document.createElement('div');
+            bulb.className = `bulb ${colors[i % colors.length]}`;
+            bulb.style.animationDuration = `${1.4 + (i % 4) * 0.4}s`;
+            lightsContainer.appendChild(bulb);
+        }
+
+        // 2. Falling Snow Animation
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, snowflakes = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createSnowflakes() {
+            snowflakes = [];
+            const count = Math.min(60, Math.floor(width / 10));
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2.8 + 1,
+                    speedY: Math.random() * 0.9 + 0.35,
+                    speedX: Math.random() * 0.5 - 0.25,
+                    opacity: Math.random() * 0.65 + 0.25
+                });
+            }
+        }
+        createSnowflakes();
+
+        function animateSnow() {
+            ctx.clearRect(0, 0, width, height);
+            for (let flake of snowflakes) {
+                ctx.beginPath();
+                ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(248, 249, 250, ${flake.opacity})`;
+                ctx.fill();
+
+                flake.y += flake.speedY;
+                flake.x += flake.speedX;
+
+                if (flake.y > height) {
+                    flake.y = -5;
+                    flake.x = Math.random() * width;
+                }
+                if (flake.x > width) flake.x = 0;
+                if (flake.x < 0) flake.x = width;
+            }
+            requestAnimationFrame(animateSnow);
+        }
+        animateSnow();
+
+        // 3. Screen Transition & Confetti Helper
+        const lockedScreen = document.getElementById('locked-screen');
+        const unlockedScreen = document.getElementById('unlocked-screen');
+        let isUnlocked = false;
+
+        function fireCelebrationConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    colors: ['#eab308', '#fde047', '#fb7185', '#f43f5e', '#fff1f2']
+                });
+            }
+        }
+
+        function unlockExperience() {
+            if (isUnlocked) return;
+            isUnlocked = true;
+            fireCelebrationConfetti();
+            lockedScreen.classList.add('hidden');
+            unlockedScreen.classList.remove('hidden');
+            unlockedScreen.classList.add('flex');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function lockExperience() {
+            isUnlocked = false;
+            unlockedScreen.classList.add('hidden');
+            unlockedScreen.classList.remove('flex');
+            lockedScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('unlock-preview-btn').addEventListener('click', unlockExperience);
+        document.getElementById('lock-back-btn').addEventListener('click', lockExperience);
+
+        // 4. Countdown Timer to New Year 2027 (Baghdad Time UTC+3)
+        const targetDate = new Date('2027-01-01T00:00:00+03:00').getTime();
+        const cdDays = document.getElementById('cd-days');
+        const cdHours = document.getElementById('cd-hours');
+        const cdMinutes = document.getElementById('cd-minutes');
+        const cdSeconds = document.getElementById('cd-seconds');
+
+        function pad(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function updateCountdown() {
+            const now = Date.now();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                cdDays.textContent = '00';
+                cdHours.textContent = '00';
+                cdMinutes.textContent = '00';
+                cdSeconds.textContent = '00';
+                // Automatically unlock when countdown reaches 0
+                if (!isUnlocked) {
+                    unlockExperience();
+                }
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            cdDays.textContent = pad(days);
+            cdHours.textContent = pad(hours);
+            cdMinutes.textContent = pad(minutes);
+            cdSeconds.textContent = pad(seconds);
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 5. Relationship Duration Counter (Editable Start Date)
+        const startDateInput = document.getElementById('start-date-input');
+        const dateEditor = document.getElementById('date-editor');
+        const toggleDateBtn = document.getElementById('toggle-date-btn');
+
+        // Default to 30/07/2026 if not saved in localStorage
+        const savedStartDate = localStorage.getItem('hur_samsem_start_date') || '2026-07-30';
+        startDateInput.value = savedStartDate;
+
+        toggleDateBtn.addEventListener('click', () => {
+            dateEditor.classList.toggle('hidden');
+        });
+
+        startDateInput.addEventListener('change', (e) => {
+            if (!e.target.value) return;
+            localStorage.setItem('hur_samsem_start_date', e.target.value);
+            updateRelationshipDuration();
+        });
+
+        function formatNumber(n) {
+            return Number(n).toLocaleString('en-US');
+        }
+
+        function setValWithPulse(el, newVal) {
+            if (!el) return;
+            if (el.textContent !== String(newVal)) {
+                el.textContent = newVal;
+                el.style.transform = 'scale(1.12)';
+                setTimeout(() => { el.style.transform = 'scale(1)'; }, 180);
+            }
+        }
+
+        // Helper: add months to a date safely without end-of-month overflow
+        function addCalendarMonths(baseDate, monthsToAdd) {
+            const d = new Date(baseDate.getTime());
+            const targetDay = d.getDate();
+            d.setDate(1);
+            d.setMonth(d.getMonth() + monthsToAdd);
+            const maxDayInMonth = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+            d.setDate(Math.min(targetDay, maxDayInMonth));
+            return d;
+        }
+
+        function updateRelationshipDuration() {
+            const rawDate = startDateInput.value || '2026-07-30';
+            // Exact start instant at 00:00:00 Baghdad time (UTC+3 / Asia/Baghdad)
+            const start = new Date(`${rawDate}T00:00:00+03:00`);
+            const now = new Date();
+
+            const parts = rawDate.split('-');
+            const labelEl = document.getElementById('start-date-label');
+            if (labelEl && parts.length === 3) {
+                labelEl.textContent = `${parts[2]} / ${parts[1]} / ${parts[0]} — الساعة 12:00 صباحاً (توقيت العراق)`;
+            }
+
+            const diffMs = Math.max(0, now.getTime() - start.getTime());
+            const totalSeconds = Math.floor(diffMs / 1000);
+            const totalMinutes = Math.floor(totalSeconds / 60);
+            const totalHours = Math.floor(totalMinutes / 60);
+            const totalDays = Math.floor(diffMs / 86400000);
+            const totalWeeks = Math.floor(totalDays / 7);
+
+            // Real calendar-accurate arithmetic stepping month-by-month
+            let totalMonths = 0;
+            while (addCalendarMonths(start, totalMonths + 1).getTime() <= now.getTime()) {
+                totalMonths++;
+            }
+            const years = Math.floor(totalMonths / 12);
+            const months = totalMonths % 12;
+
+            // Remainder milliseconds after subtracting exact calendar years & months
+            const afterMonths = addCalendarMonths(start, totalMonths);
+            let remMs = Math.max(0, now.getTime() - afterMonths.getTime());
+
+            const remTotalDays = Math.floor(remMs / 86400000);
+            remMs -= remTotalDays * 86400000;
+
+            const weeks = Math.floor(remTotalDays / 7);
+            const remDays = remTotalDays % 7;
+
+            const hours = Math.floor(remMs / 3600000);
+            remMs -= hours * 3600000;
+
+            const minutes = Math.floor(remMs / 60000);
+            remMs -= minutes * 60000;
+
+            const seconds = Math.floor(remMs / 1000);
+
+            setValWithPulse(document.getElementById('dur-years'), years);
+            setValWithPulse(document.getElementById('dur-months'), months);
+            setValWithPulse(document.getElementById('dur-weeks'), weeks);
+            setValWithPulse(document.getElementById('dur-days'), remDays);
+            setValWithPulse(document.getElementById('dur-hours'), pad(hours));
+            setValWithPulse(document.getElementById('dur-minutes'), pad(minutes));
+            setValWithPulse(document.getElementById('dur-seconds'), pad(seconds));
+
+            setValWithPulse(document.getElementById('tot-days'), formatNumber(totalDays));
+            setValWithPulse(document.getElementById('tot-weeks'), formatNumber(totalWeeks));
+            setValWithPulse(document.getElementById('tot-hours'), formatNumber(totalHours));
+            setValWithPulse(document.getElementById('tot-minutes'), formatNumber(totalMinutes));
+            setValWithPulse(document.getElementById('tot-seconds'), formatNumber(totalSeconds));
+        }
+        updateRelationshipDuration();
+        setInterval(updateRelationshipDuration, 1000);
+        // 6. Local Image Preview for All 6 Memories
+        function setupImageUpload(inputId, previewId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            if (!input || !preview) return;
+
+            input.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    preview.innerHTML = `<img src="${event.target.result}" alt="Memory" class="w-full h-full object-cover rounded-2xl">`;
+                    preview.classList.remove('border-2', 'border-dashed');
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        for (let i = 1; i <= 6; i++) {
+            setupImageUpload(`upload-mem-${i}`, `preview-mem-${i}`);
+        }
+
+        // 6b. Small Video Upload & Preview
+        const videoInput = document.getElementById('upload-love-video');
+        const videoPlaceholder = document.getElementById('video-placeholder');
+        const videoWrapper = document.getElementById('video-player-wrapper');
+        const videoPlayer = document.getElementById('love-video-player');
+        let currentVideoUrl = null;
+
+        if (videoInput) {
+            videoInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
+                currentVideoUrl = URL.createObjectURL(file);
+                videoPlayer.src = currentVideoUrl;
+                videoPlaceholder.classList.add('hidden');
+                videoWrapper.classList.remove('hidden');
+            });
+        }
+
+        // 6c. 5 Dedicated Songs (Saved in localStorage + Local MP3 Upload)
+        const songsList = document.getElementById('songs-list');
+        const defaultSongs = [
+            { title: 'أغنية 1 إهداء لسمسم', url: '', file: 'song1.mp3' },
+            { title: 'أغنية 2 إهداء لسمسم', url: '', file: 'song2.mp3' },
+            { title: 'أغنية 3 إهداء لسمسم', url: '', file: 'song3.mp3' },
+            { title: 'أغنية 4 إهداء لسمسم', url: '', file: 'song4.mp3' },
+            { title: 'أغنية 5 إهداء لسمسم', url: '', file: 'song5.mp3' }
+        ];
+        let savedSongs = JSON.parse(localStorage.getItem('hur_samsem_songs') || 'null') || defaultSongs;
+
+        function saveSongs() {
+            localStorage.setItem('hur_samsem_songs', JSON.stringify(savedSongs));
+        }
+
+        savedSongs.forEach((song, idx) => {
+            const num = idx + 1;
+            const localFile = song.file || `song${num}.mp3`;
+            const card = document.createElement('div');
+            card.className = 'bg-emeraldDark/75 border border-gold/30 rounded-2xl p-3.5 space-y-2.5';
+            card.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-full bg-gold/20 border border-gold/40 text-gold flex items-center justify-center text-sm shrink-0">🎵</span>
+                    <input type="text" data-song-title="${idx}" value="${song.title || ''}" placeholder="اسم الأغنية ${num} إهداء لسمسم..." class="w-full bg-emeraldCard border border-gold/25 rounded-xl px-3 py-1.5 text-sm text-cream placeholder:text-cream/40 focus:outline-none focus:border-gold">
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="url" data-song-url="${idx}" value="${song.url || ''}" placeholder="رابط الأغنية (YouTube / Spotify / غيره)..." class="flex-1 bg-emeraldCard border border-gold/25 rounded-xl px-3 py-1.5 text-xs text-cream placeholder:text-cream/40 focus:outline-none focus:border-gold" dir="ltr">
+                    <div class="flex gap-2">
+                        <a id="song-link-btn-${idx}" href="${song.url || '#'}" target="_blank" class="${song.url ? '' : 'hidden'} bg-gold text-emeraldDark font-bold text-xs px-3 py-1.5 rounded-xl flex items-center justify-center hover:bg-goldLight transition">تشغيل 🔗</a>
+                        <button type="button" onclick="document.getElementById('song-file-${idx}').click()" class="bg-emeraldCard border border-gold/40 text-goldLight text-xs px-3 py-1.5 rounded-xl hover:border-gold transition cursor-pointer whitespace-nowrap">رفع MP3</button>
+                        <input type="file" id="song-file-${idx}" accept="audio/*" class="hidden">
+                    </div>
+                </div>
+                <audio id="song-audio-${idx}" src="${localFile}" controls class="w-full h-9 mt-1" onerror="this.classList.add('hidden')"></audio>
+            `;
+            songsList.appendChild(card);
+
+            const titleInput = card.querySelector(`[data-song-title="${idx}"]`);
+            const urlInput = card.querySelector(`[data-song-url="${idx}"]`);
+            const linkBtn = card.querySelector(`#song-link-btn-${idx}`);
+            const fileInput = card.querySelector(`#song-file-${idx}`);
+            const audioEl = card.querySelector(`#song-audio-${idx}`);
+
+            titleInput.addEventListener('input', (e) => {
+                savedSongs[idx].title = e.target.value;
+                saveSongs();
+            });
+            urlInput.addEventListener('input', (e) => {
+                const val = e.target.value.trim();
+                savedSongs[idx].url = val;
+                saveSongs();
+                if (val) {
+                    linkBtn.href = val;
+                    linkBtn.classList.remove('hidden');
+                } else {
+                    linkBtn.classList.add('hidden');
+                }
+            });
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                audioEl.src = URL.createObjectURL(file);
+                audioEl.classList.remove('hidden');
+                if (!titleInput.value) {
+                    titleInput.value = file.name.replace(/\.[^/.]+$/, '');
+                    savedSongs[idx].title = titleInput.value;
+                    saveSongs();
+                }
+            });
+        });
+
+        // 7. Final Wish Modal
+        const wishModal = document.getElementById('wish-modal');
+        document.getElementById('final-wish-btn').addEventListener('click', () => {
+            wishModal.classList.remove('hidden');
+            wishModal.classList.add('flex');
+            fireCelebrationConfetti();
+        });
+        document.getElementById('close-modal-btn').addEventListener('click', () => {
+            wishModal.classList.add('hidden');
+            wishModal.classList.remove('flex');
+        });
+        wishModal.addEventListener('click', (e) => {
+            if (e.target === wishModal) {
+                wishModal.classList.add('hidden');
+                wishModal.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+</html>
